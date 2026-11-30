@@ -48,7 +48,7 @@
         "eslint-plugin-tsdoc": "^0.5.4",
         "jsdom": "^31.0.0",
         "oxfmt": "^0.80.0",
-        "postcss": "^8.5.30",
+        "postcss": "^8.5.33",
         "storybook": "^10.6.8",
         "tailwindcss": "^4.3.3",
         "typescript": "~6.0.3",
