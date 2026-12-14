@@ -43,12 +43,21 @@ describe("ErrorAlert", () => {
                 outputBinding("dismiss", () => dismissCount++),
             ],
         });
-        await fixture.whenStable();
+        await settle(fixture);
     });
 
     afterEach(() => {
         vi.useRealTimers();
     });
+
+    /**
+     * Runs pending timers, including Angular's change detection timer, and waits for the fixture to
+     * become stable.
+     */
+    async function settle(fixture: ComponentFixture<unknown>): Promise<void> {
+        await vi.runAllTimersAsync();
+        await fixture.whenStable();
+    }
 
     function text(): string {
         return fixture.nativeElement.textContent.replace(/\s+/g, " ");
@@ -69,7 +78,7 @@ describe("ErrorAlert", () => {
 
     it("should show how many attempts have failed when another attempt fails", async () => {
         failedAttempts.set(2);
-        await fixture.whenStable();
+        await settle(fixture);
 
         expect(text()).toContain("Failed attempts: 2");
     });
@@ -82,7 +91,7 @@ describe("ErrorAlert", () => {
 
     it("should announce the alert again when another attempt fails", async () => {
         failedAttempts.set(2);
-        await fixture.whenStable();
+        await settle(fixture);
         vi.runAllTimers();
 
         expect(announcement()).toBe(
@@ -92,7 +101,7 @@ describe("ErrorAlert", () => {
 
     it("should announce the alert again when the heading changes", async () => {
         heading.set("Couldn't delete");
-        await fixture.whenStable();
+        await settle(fixture);
         vi.runAllTimers();
 
         expect(announcement()).toBe("Couldn't delete. Please try again in a few minutes.");
@@ -106,14 +115,14 @@ describe("ErrorAlert", () => {
 
     it("should hide the dismiss button when not dismissible", async () => {
         dismissible.set(false);
-        await fixture.whenStable();
+        await settle(fixture);
 
         expect(fixture.nativeElement.querySelector("button")).toBeNull();
     });
 
     it("should show projected content", async () => {
         const hostFixture = TestBed.createComponent(ErrorAlertWithAction);
-        await hostFixture.whenStable();
+        await settle(hostFixture);
 
         const action = hostFixture.nativeElement.querySelector("acc-error-alert a")!;
         expect(action.textContent).toBe("Action");
