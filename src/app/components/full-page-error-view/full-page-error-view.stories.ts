@@ -3,56 +3,54 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { provideRouter } from "@angular/router";
-import { applicationConfig, type Meta, type StoryObj } from "@storybook/angular-vite";
+import { applicationConfig } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import { FullPageErrorView } from "./full-page-error-view";
 
 const ORGANIZATION_ID = "org_21nsTL6hybsteGOPytcUzx";
 
-const meta: Meta<FullPageErrorView> = {
+const meta = preview.meta({
     component: FullPageErrorView,
     decorators: [applicationConfig({ providers: [provideRouter([])] })],
-};
+});
 
-export default meta;
-
-type Story = StoryObj<FullPageErrorView>;
-
-export const AppDraftUnavailable: Story = {
+export const AppDraftUnavailable = meta.story({
     args: {
         error: {
             kind: "unavailable",
             resource: { kind: "appDraft", id: "draft_5gKq2YbVxPz8RmT3nWc1Ha" },
         },
     },
-};
+});
 
-export const ConsoleUnavailable: Story = {
+export const ConsoleUnavailable = meta.story({
     args: {
         error: { kind: "unavailable", resource: { kind: "console" } },
     },
-};
+});
 
-export const OrganizationUnavailable: Story = {
+export const OrganizationUnavailable = meta.story({
     args: {
         error: { kind: "unavailable", resource: { kind: "organization", id: ORGANIZATION_ID } },
     },
-};
+});
 
-export const AppDraftPermissionDenied: Story = {
+export const AppDraftPermissionDenied = meta.story({
     args: {
         error: {
             kind: "permissionDenied",
             resource: { kind: "appDraft", id: "draft_5gKq2YbVxPz8RmT3nWc1Ha" },
         },
     },
-};
+});
 
-export const OrganizationPermissionDenied: Story = {
+export const OrganizationPermissionDenied = meta.story({
     args: {
         error: {
             kind: "permissionDenied",
             resource: { kind: "organization", id: ORGANIZATION_ID },
         },
     },
-};
+});

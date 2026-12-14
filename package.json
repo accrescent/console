@@ -3,6 +3,9 @@
     "version": "0.13.0",
     "private": true,
     "type": "module",
+    "imports": {
+        "#*": "./*.ts"
+    },
     "scripts": {
         "ng": "ng",
         "start": "ng serve",

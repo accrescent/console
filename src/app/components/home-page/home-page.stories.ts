@@ -2,23 +2,19 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { Meta, StoryObj } from "@storybook/angular-vite";
+import preview from "#.storybook/preview";
 
 import { HomePage } from "./home-page";
 
-const meta: Meta<HomePage> = {
+const meta = preview.meta({
     component: HomePage,
     parameters: {
         layout: "fullscreen",
     },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<HomePage>;
-
-export const LoadingFailed: Story = {
+export const LoadingFailed = meta.story({
     args: {
         state: { kind: "error", error: { kind: "unavailable", resource: { kind: "console" } } },
     },
-};
+});

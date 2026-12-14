@@ -7,10 +7,10 @@ import {
     applicationConfig,
     argsToTemplate,
     componentWrapperDecorator,
-    type Meta,
     moduleMetadata,
-    type StoryObj,
 } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import type { AppDraftSummary } from "../../../domain/ports/console/app-draft-summary";
 import type { Organization } from "../../../domain/ports/console/organization";
@@ -57,7 +57,7 @@ function loaded(value: OrgDashboardContentState): OrgDashboardPageState {
     return { kind: "loaded", value };
 }
 
-const meta: Meta<OrgDashboardPage> = {
+const meta = preview.meta({
     component: OrgDashboardPage,
     decorators: [
         applicationConfig({ providers: [provideRouter([])] }),
@@ -72,22 +72,18 @@ const meta: Meta<OrgDashboardPage> = {
     parameters: {
         layout: "fullscreen",
     },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<OrgDashboardPage>;
-
-export const LoadingFailed: Story = {
+export const LoadingFailed = meta.story({
     args: {
         state: {
             kind: "error",
             error: { kind: "unavailable", resource: { kind: "organization", id: ORGANIZATION.id } },
         },
     },
-};
+});
 
-export const PermissionDenied: Story = {
+export const PermissionDenied = meta.story({
     args: {
         state: {
             kind: "error",
@@ -97,72 +93,72 @@ export const PermissionDenied: Story = {
             },
         },
     },
-};
+});
 
-export const Loaded: Story = {
+export const Loaded = meta.story({
     args: {
         state: loaded(LOADED),
     },
-};
+});
 
-export const ListingAppDraftsFailed: Story = {
+export const ListingAppDraftsFailed = meta.story({
     args: {
         state: loaded({
             ...LOADED,
             appDrafts: { kind: "error", error: { kind: "unavailable" } },
         }),
     },
-};
+});
 
-export const ListingAppDraftsPermissionDenied: Story = {
+export const ListingAppDraftsPermissionDenied = meta.story({
     args: {
         state: loaded({
             ...LOADED,
             appDrafts: { kind: "error", error: { kind: "permissionDenied" } },
         }),
     },
-};
+});
 
-export const CreatingAppDraftPending: Story = {
+export const CreatingAppDraftPending = meta.story({
     args: {
         state: loaded({ ...LOADED, createAppDraftState: "pending" }),
     },
-};
+});
 
-export const CreatingAppDraftLoading: Story = {
+export const CreatingAppDraftLoading = meta.story({
     args: {
         state: loaded({ ...LOADED, createAppDraftState: "loading" }),
     },
-};
+});
 
-export const CreatingAppDraftFailed: Story = {
+export const CreatingAppDraftFailed = meta.story({
     args: {
         state: loaded({
             ...LOADED,
             createAppDraftError: { kind: "unavailable", failedAttempts: 1 },
         }),
     },
-};
+});
 
-export const CreatingAppDraftUnauthenticated: Story = {
+export const CreatingAppDraftUnauthenticated = meta.story({
     args: {
         state: loaded({
             ...LOADED,
             createAppDraftError: { kind: "unauthenticated", failedAttempts: 1 },
         }),
     },
-};
+});
 
-export const CreatingAppDraftPermissionDenied: Story = {
+export const CreatingAppDraftPermissionDenied = meta.story({
     args: {
         state: loaded({
             ...LOADED,
             createAppDraftError: { kind: "permissionDenied", failedAttempts: 1 },
         }),
     },
-};
+});
 
-export const CreatingAppDraftLimitReached: Story = {
+export const CreatingAppDraftLimitReached = meta.story({
     args: {
         state: loaded({
             ...LOADED,
@@ -174,9 +170,9 @@ export const CreatingAppDraftLimitReached: Story = {
             createAppDraftError: { kind: "resourceLimitExceeded", failedAttempts: 1 },
         }),
     },
-};
+});
 
-export const AtLimits: Story = {
+export const AtLimits = meta.story({
     args: {
         state: loaded({
             ...LOADED,
@@ -188,9 +184,9 @@ export const AtLimits: Story = {
             appDrafts: { kind: "loaded", summaries: APP_DRAFTS_AT_LIMIT },
         }),
     },
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
     args: {
         state: loaded({
             ...LOADED,
@@ -198,4 +194,4 @@ export const Empty: Story = {
             appDrafts: { kind: "loaded", summaries: [] },
         }),
     },
-};
+});

@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
-import type { Preview } from "@storybook/angular-vite";
+import { definePreview } from "@storybook/angular-vite";
 
-const preview: Preview = {
+export default definePreview({
     decorators: [
         withThemeByDataAttribute({
             themes: {
@@ -15,6 +15,5 @@ const preview: Preview = {
             defaultTheme: "dark",
         }),
     ],
-};
-
-export default preview;
+    addons: [],
+});

@@ -8,10 +8,12 @@ import {
     applicationConfig,
     argsToTemplate,
     componentWrapperDecorator,
-    type Meta,
+    type AngularRenderer,
     moduleMetadata,
-    type StoryObj,
+    type StoryContext,
 } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import type { AppListingText } from "../../../domain/app-listing";
 import type { AppDraftEditorContentState } from "../app-draft-editor-content/app-draft-editor-content";
@@ -40,7 +42,7 @@ function loaded(value: AppDraftEditorContentState): AppDraftEditorPageState {
     return { kind: "loaded", value };
 }
 
-const meta: Meta<AppDraftEditorPage> = {
+const meta = preview.meta({
     component: AppDraftEditorPage,
     decorators: [
         applicationConfig({ providers: [provideRouter([])] }),
@@ -55,18 +57,21 @@ const meta: Meta<AppDraftEditorPage> = {
     parameters: {
         layout: "fullscreen",
     },
-};
+});
 
-export default meta;
+type PlayContext = Pick<StoryContext, "canvas" | "userEvent">;
 
-type Story = StoryObj<AppDraftEditorPage>;
+interface RenderAndPlay {
+    render: () => AngularRenderer["storyResult"];
+    play: (context: PlayContext) => Promise<void>;
+}
 
-const openDeleteDialog: Story["play"] = async ({ canvas, userEvent }) => {
+async function openDeleteDialog({ canvas, userEvent }: PlayContext): Promise<void> {
     await userEvent.click(canvas.getByRole("button", { name: "Delete draft" }));
-};
+}
 
-function afterFirstSave(result: Partial<AppDraftEditorContentState>): Story {
-    const story: Story = {
+function afterFirstSave(result: Partial<AppDraftEditorContentState>): RenderAndPlay {
+    const story: RenderAndPlay = {
         render: () => {
             const state = signal(loaded(NEW));
             return {
@@ -74,7 +79,7 @@ function afterFirstSave(result: Partial<AppDraftEditorContentState>): Story {
                 template: `<acc-app-draft-editor-page [state]="state()" (saveListing)="onSave()" />`,
             };
         },
-        play: async ({ canvas, userEvent }) => {
+        play: async ({ canvas, userEvent }: PlayContext) => {
             await userEvent.type(canvas.getByRole("textbox", { name: "App name" }), LISTING.name);
             await userEvent.type(
                 canvas.getByRole("textbox", { name: "Short description" }),
@@ -86,45 +91,47 @@ function afterFirstSave(result: Partial<AppDraftEditorContentState>): Story {
     return story;
 }
 
-export const LoadingFailed: Story = {
+export const LoadingFailed = meta.story({
     args: {
         state: {
             kind: "error",
             error: { kind: "unavailable", resource: { kind: "appDraft", id: APP_DRAFT_ID } },
         },
     },
-};
+});
 
-export const LoadingPermissionDenied: Story = {
+export const LoadingPermissionDenied = meta.story({
     args: {
         state: {
             kind: "error",
             error: { kind: "permissionDenied", resource: { kind: "appDraft", id: APP_DRAFT_ID } },
         },
     },
-};
+});
 
-export const New: Story = {
+export const New = meta.story({
     args: {
         state: loaded(NEW),
     },
-};
+});
 
-export const WithListing: Story = {
+export const WithListing = meta.story({
     args: {
         state: loaded(WITH_LISTING),
     },
-};
-
-export const SavingListingPending: Story = afterFirstSave({ saveListingState: "pending" });
-
-export const SavingListingLoading: Story = afterFirstSave({ saveListingState: "loading" });
-
-export const SavingListingFailed: Story = afterFirstSave({
-    saveListingError: { kind: "unavailable", failedAttempts: 1 },
 });
 
-export const SavingListingConflict: Story = {
+export const SavingListingPending = meta.story(afterFirstSave({ saveListingState: "pending" }));
+
+export const SavingListingLoading = meta.story(afterFirstSave({ saveListingState: "loading" }));
+
+export const SavingListingFailed = meta.story(
+    afterFirstSave({
+        saveListingError: { kind: "unavailable", failedAttempts: 1 },
+    }),
+);
+
+export const SavingListingConflict = meta.story({
     args: {
         state: loaded({
             ...WITH_LISTING,
@@ -135,9 +142,9 @@ export const SavingListingConflict: Story = {
     play: async ({ canvas, userEvent }) => {
         await userEvent.click(canvas.getByText("Add store listing"));
     },
-};
+});
 
-export const ReloadingListingLoading: Story = {
+export const ReloadingListingLoading = meta.story({
     args: {
         state: loaded({
             ...WITH_LISTING,
@@ -149,41 +156,43 @@ export const ReloadingListingLoading: Story = {
     play: async ({ canvas, userEvent }) => {
         await userEvent.click(canvas.getByText("Add store listing"));
     },
-};
-
-export const SavingListingUnauthenticated: Story = afterFirstSave({
-    saveListingError: { kind: "unauthenticated", failedAttempts: 1 },
 });
 
-export const DeleteDialogOpen: Story = {
+export const SavingListingUnauthenticated = meta.story(
+    afterFirstSave({
+        saveListingError: { kind: "unauthenticated", failedAttempts: 1 },
+    }),
+);
+
+export const DeleteDialogOpen = meta.story({
     args: {
         state: loaded(NEW),
     },
     play: openDeleteDialog,
-};
+});
 
-export const DeletionPending: Story = {
+export const DeletionPending = meta.story({
     args: {
         state: loaded({ ...NEW, deleteAppDraftState: "pending" }),
     },
     play: openDeleteDialog,
-};
+});
 
-export const DeletionLoading: Story = {
+export const DeletionLoading = meta.story({
     args: {
         state: loaded({ ...NEW, deleteAppDraftState: "loading" }),
     },
     play: openDeleteDialog,
-};
+});
 
-export const DeletionFailed: Story = {
+export const DeletionFailed = meta.story({
     args: {
         state: loaded({ ...NEW, deleteAppDraftError: { kind: "unavailable", failedAttempts: 1 } }),
     },
     play: openDeleteDialog,
-};
+});
 
-export const DeletionUnauthenticated: Story = {
+export const DeletionUnauthenticated = meta.story({
     args: {
         state: loaded({
             ...NEW,
@@ -191,9 +200,9 @@ export const DeletionUnauthenticated: Story = {
         }),
     },
     play: openDeleteDialog,
-};
+});
 
-export const DeletionPermissionDenied: Story = {
+export const DeletionPermissionDenied = meta.story({
     args: {
         state: loaded({
             ...NEW,
@@ -201,4 +210,4 @@ export const DeletionPermissionDenied: Story = {
         }),
     },
     play: openDeleteDialog,
-};
+});

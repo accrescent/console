@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { MatButton } from "@angular/material/button";
-import { argsToTemplate, type Meta, moduleMetadata, type StoryObj } from "@storybook/angular-vite";
+import { argsToTemplate, moduleMetadata } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import { ErrorAlert } from "./error-alert";
 
-const meta: Meta<ErrorAlert> = {
+const meta = preview.meta({
     component: ErrorAlert,
     args: {
         heading: "Could not create the document",
@@ -15,23 +17,19 @@ const meta: Meta<ErrorAlert> = {
         failedAttempts: 1,
         dismissible: true,
     },
-};
+});
 
-export default meta;
+export const OneFailedAttempt = meta.story();
 
-type Story = StoryObj<ErrorAlert>;
-
-export const OneFailedAttempt: Story = {};
-
-export const MultipleFailedAttempts: Story = {
+export const MultipleFailedAttempts = meta.story({
     args: { failedAttempts: 3 },
-};
+});
 
-export const NotDismissible: Story = {
+export const NotDismissible = meta.story({
     args: { dismissible: false },
-};
+});
 
-export const WithAction: Story = {
+export const WithAction = meta.story({
     decorators: [moduleMetadata({ imports: [MatButton] })],
     render: (args) => ({
         props: args,
@@ -41,9 +39,9 @@ export const WithAction: Story = {
             </acc-error-alert>
         `,
     }),
-};
+});
 
-export const WithActionAndMultipleFailedAttempts: Story = {
-    ...WithAction,
+export const WithActionAndMultipleFailedAttempts = meta.story({
+    ...WithAction.input,
     args: { failedAttempts: 3 },
-};
+});
