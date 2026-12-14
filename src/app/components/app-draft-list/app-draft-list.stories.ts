@@ -3,24 +3,22 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { provideRouter } from "@angular/router";
-import { applicationConfig, type Meta, type StoryObj } from "@storybook/angular-vite";
+import { applicationConfig } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import { fakeIconUrl } from "../../../storybook/fake-icon-url";
 import { AppDraftList } from "./app-draft-list";
 
-const meta: Meta<AppDraftList> = {
+const meta = preview.meta({
     component: AppDraftList,
     decorators: [applicationConfig({ providers: [provideRouter([])] })],
     args: {
         orgId: "org_1",
     },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<AppDraftList>;
-
-export const Populated: Story = {
+export const Populated = meta.story({
     args: {
         // Every combination of present and missing details
         appDrafts: [
@@ -50,10 +48,10 @@ export const Populated: Story = {
             { id: "draft_8" },
         ],
     },
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
     args: {
         appDrafts: [],
     },
-};
+});

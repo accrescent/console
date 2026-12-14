@@ -2,25 +2,21 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { Meta, StoryObj } from "@storybook/angular-vite";
+import preview from "#.storybook/preview";
 
 import { LoginPage } from "./login-page";
 
-const meta: Meta<LoginPage> = {
+const meta = preview.meta({
     component: LoginPage,
     parameters: {
         layout: "fullscreen",
     },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<LoginPage>;
-
-export const Default: Story = {};
-
-export const Loading: Story = {
+export const Loading = meta.story({
     args: {
         loading: true,
     },
-};
+});

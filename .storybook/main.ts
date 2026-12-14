@@ -2,13 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { StorybookConfig } from "@storybook/angular-vite";
+import { defineMain } from "@storybook/angular-vite/node";
 
-const config: StorybookConfig = {
+export default defineMain({
     addons: ["@storybook/addon-themes"],
     core: { disableTelemetry: true },
     framework: "@storybook/angular-vite",
     stories: ["../src/**/*.stories.ts"],
-};
-
-export default config;
+});

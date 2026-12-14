@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { provideRouter } from "@angular/router";
-import { applicationConfig, type Meta, type StoryObj } from "@storybook/angular-vite";
+import { applicationConfig } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import { ConsoleScaffoldLayout } from "./console-scaffold-layout";
 
-const meta: Meta<ConsoleScaffoldLayout> = {
+const meta = preview.meta({
     component: ConsoleScaffoldLayout,
     decorators: [applicationConfig({ providers: [provideRouter([])] })],
     args: {
@@ -16,22 +18,18 @@ const meta: Meta<ConsoleScaffoldLayout> = {
     parameters: {
         layout: "fullscreen",
     },
-};
+});
 
-export default meta;
+export const Idle = meta.story();
 
-type Story = StoryObj<ConsoleScaffoldLayout>;
-
-export const Idle: Story = {};
-
-export const LogoutPending: Story = {
+export const LogoutPending = meta.story({
     args: {
         logoutState: "pending",
     },
-};
+});
 
-export const LoggingOut: Story = {
+export const LoggingOut = meta.story({
     args: {
         logoutState: "loading",
     },
-};
+});

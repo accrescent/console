@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { Meta, StoryObj } from "@storybook/angular-vite";
+import preview from "#.storybook/preview";
 
 import { QuotaCard } from "./quota-card";
 
-const meta: Meta<QuotaCard> = {
+const meta = preview.meta({
     component: QuotaCard,
     args: {
         label: "Published apps",
@@ -14,29 +14,25 @@ const meta: Meta<QuotaCard> = {
         icon: "storefront",
         fullAction: "Check back later for a way to increase this limit.",
     },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<QuotaCard>;
-
-export const Available: Story = {
+export const Available = meta.story({
     args: {
         count: 3,
         limit: 10,
     },
-};
+});
 
-export const NearlyFull: Story = {
+export const NearlyFull = meta.story({
     args: {
         count: 9,
         limit: 10,
     },
-};
+});
 
-export const Full: Story = {
+export const Full = meta.story({
     args: {
         count: 10,
         limit: 10,
     },
-};
+});

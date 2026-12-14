@@ -2,7 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { type Meta, moduleMetadata, type StoryObj } from "@storybook/angular-vite";
+import { moduleMetadata } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import { LoadablePage, type PageLoading, type PagePending } from "./loadable-page";
 
@@ -10,7 +12,7 @@ interface Args {
     readonly state: PagePending | PageLoading;
 }
 
-const meta: Meta<Args> = {
+const meta = preview.type<{ args: Args }>().meta({
     // LoadablePage is a structural directive, so it needs a template to attach to
     decorators: [moduleMetadata({ imports: [LoadablePage] })],
     render: (args) => ({
@@ -20,20 +22,16 @@ const meta: Meta<Args> = {
     parameters: {
         layout: "fullscreen",
     },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<Args>;
-
-export const Pending: Story = {
+export const Pending = meta.story({
     args: {
         state: { kind: "pending" },
     },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
     args: {
         state: { kind: "loading" },
     },
-};
+});

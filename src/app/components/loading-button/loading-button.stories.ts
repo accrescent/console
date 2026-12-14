@@ -2,11 +2,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { argsToTemplate, type Meta, type StoryObj } from "@storybook/angular-vite";
+import { argsToTemplate } from "@storybook/angular-vite";
+
+import preview from "#.storybook/preview";
 
 import { LoadingButton } from "./loading-button";
 
-const meta: Meta<LoadingButton> = {
+const meta = preview.meta({
     component: LoadingButton,
     args: {
         appearance: "text",
@@ -18,49 +20,45 @@ const meta: Meta<LoadingButton> = {
         props: args,
         template: `<acc-loading-button ${argsToTemplate(args)}>Save</acc-loading-button>`,
     }),
-};
+});
 
-export default meta;
+export const Idle = meta.story();
 
-type Story = StoryObj<LoadingButton>;
-
-export const Idle: Story = {};
-
-export const Pending: Story = {
+export const Pending = meta.story({
     args: {
         state: "pending",
     },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
     args: {
         state: "loading",
     },
-};
+});
 
-export const FilledIdle: Story = {
+export const FilledIdle = meta.story({
     args: {
         appearance: "filled",
     },
-};
+});
 
-export const FilledPending: Story = {
+export const FilledPending = meta.story({
     args: {
         appearance: "filled",
         state: "pending",
     },
-};
+});
 
-export const FilledLoading: Story = {
+export const FilledLoading = meta.story({
     args: {
         appearance: "filled",
         state: "loading",
     },
-};
+});
 
-export const DisabledWithReason: Story = {
+export const DisabledWithReason = meta.story({
     args: {
         appearance: "filled",
         disabledReason: "Nothing to save",
     },
-};
+});
