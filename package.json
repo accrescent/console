@@ -46,7 +46,7 @@
         "@storybook/angular-vite": "11.0.5",
         "@tailwindcss/postcss": "4.3.5",
         "angular-eslint": "22.8.0",
-        "eslint": "10.16.0",
+        "eslint": "10.17.0",
         "eslint-plugin-storybook": "11.0.5",
         "eslint-plugin-tsdoc": "0.5.4",
         "jsdom": "31.2.0",
