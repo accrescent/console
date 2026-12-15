@@ -42,8 +42,6 @@ describe("ConsoleScaffoldContainer", () => {
         });
 
         harness = await RouterTestingHarness.create("/child");
-        // Only fake timeouts so that Angular can still schedule change detection with
-        // requestAnimationFrame, which whenStable() waits for
         vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     });
 
@@ -65,9 +63,10 @@ describe("ConsoleScaffoldContainer", () => {
     }
 
     /**
-     * Waits for logging out to finish, including any minimum progress indicator duration.
+     * Runs pending timers, including Angular's change detection timer, and waits for the fixture to
+     * become stable.
      */
-    async function waitForLogOut(): Promise<void> {
+    async function settle(): Promise<void> {
         await vi.runAllTimersAsync();
         await harness.fixture.whenStable();
     }
@@ -82,7 +81,7 @@ describe("ConsoleScaffoldContainer", () => {
 
     it("should redirect to the login page when logout succeeds", async () => {
         clickLogOut();
-        await waitForLogOut();
+        await settle();
 
         expect(authnApi.logOutCount).toBe(1);
         expect(TestBed.inject(Router).url).toBe("/login");
@@ -92,7 +91,7 @@ describe("ConsoleScaffoldContainer", () => {
         authnApi.logOutResult = err({ kind: "unauthenticated" });
 
         clickLogOut();
-        await waitForLogOut();
+        await settle();
 
         expect(TestBed.inject(Router).url).toBe("/login");
     });
@@ -142,7 +141,7 @@ describe("ConsoleScaffoldContainer", () => {
             authnApi.logOutResult = err({ kind: "unknown" });
 
             clickLogOut();
-            await waitForLogOut();
+            await settle();
         });
 
         it("should not redirect", () => {
@@ -155,7 +154,7 @@ describe("ConsoleScaffoldContainer", () => {
 
         it("should hide the error when dismissed", async () => {
             clickDismiss();
-            await harness.fixture.whenStable();
+            await settle();
 
             expect(snackBarText()).toBeUndefined();
         });
@@ -164,7 +163,7 @@ describe("ConsoleScaffoldContainer", () => {
             authnApi.logOutResult = ok(undefined);
 
             clickLogOut();
-            await waitForLogOut();
+            await settle();
 
             expect(authnApi.logOutCount).toBe(2);
             expect(snackBarText()).toBeUndefined();
@@ -173,7 +172,7 @@ describe("ConsoleScaffoldContainer", () => {
 
         it("should show the error again when logging out again fails", async () => {
             clickLogOut();
-            await waitForLogOut();
+            await settle();
 
             expect(authnApi.logOutCount).toBe(2);
             expect(snackBarText()).toContain("Couldn't log out");
