@@ -50,7 +50,7 @@
         "eslint-plugin-storybook": "11.0.5",
         "eslint-plugin-tsdoc": "0.5.4",
         "jsdom": "31.3.0",
-        "oxfmt": "0.82.0",
+        "oxfmt": "0.83.0",
         "postcss": "8.5.35",
         "storybook": "11.0.5",
         "tailwindcss": "4.3.5",
