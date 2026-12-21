@@ -40,7 +40,7 @@
         "@analogjs/vite-plugin-angular": "3.2.0",
         "@angular/build": "22.3.2",
         "@angular/cli": "22.3.2",
-        "@angular/compiler-cli": "22.3.3",
+        "@angular/compiler-cli": "22.3.4",
         "@eslint/js": "10.0.1",
         "@storybook/addon-themes": "11.0.7",
         "@storybook/angular-vite": "11.0.7",
