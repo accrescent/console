@@ -31,8 +31,8 @@
         "@bufbuild/protobuf": "^2.16.0",
         "@connectrpc/connect": "^2.2.0",
         "@connectrpc/connect-web": "^2.2.0",
-        "@fontsource-variable/material-symbols-rounded": "^5.3.9",
-        "@fontsource-variable/roboto": "^5.2.10",
+        "@fontsource-variable/material-symbols-rounded": "^6.0.0",
+        "@fontsource-variable/roboto": "^6.0.0",
         "rxjs": "~7.8.0",
         "tslib": "^2.3.0"
     },
